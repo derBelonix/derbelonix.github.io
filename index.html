@@ -31,7 +31,7 @@
     <p class="lock-kicker">BELO VINTAGE · DROP 001</p>
     <h1 id="lock-title">NOT FOR<br><span>EVERYONE.</span></h1>
     <p class="lock-copy">Der erste Drop kommt. Einzelstücke. Keine zweite Runde.</p>
-    <div class="lock-date-label">UNLOCKS FEBRUARY 27, 2027</div>
+    <div class="lock-date-label">UNLOCKS APRIL 1, 2027</div>
     <div class="lock-clock" aria-label="Countdown bis zum ersten Drop">
       <div><strong id="cd-days">000</strong><span>TAGE</span></div><b class="clock-colon">:</b>
       <div><strong id="cd-hours">00</strong><span>STUNDEN</span></div><b class="clock-colon">:</b>
@@ -238,7 +238,7 @@
 
 <script>
 (function(){
-  const target=Date.UTC(2027,1,26,23,0,0);
+  const target=Date.UTC(2027,2,31,22,0,0);
   const pad=(n,len=2)=>String(n).padStart(len,"0");
   function tick(){let ms=Math.max(0,target-Date.now());const d=Math.floor(ms/86400000);ms%=86400000;const hr=Math.floor(ms/3600000);ms%=3600000;const min=Math.floor(ms/60000);ms%=60000;const sec=Math.floor(ms/1000);
     document.getElementById("cd-days").textContent=pad(d,3);document.getElementById("cd-hours").textContent=pad(hr);document.getElementById("cd-minutes").textContent=pad(min);document.getElementById("cd-seconds").textContent=pad(sec);
