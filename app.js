@@ -203,7 +203,7 @@
     if (DEMO) return;
     try {
       const live = document.visibilityState === 'visible' ? '&live=' + encodeURIComponent(sid) : '';
-      const r = await fetch(SHOP.bestellURL + (SHOP.bestellURL.includes('?') ? '&' : '?') + 't=' + Date.now() + live);
+      const r = await fetch(SHOP.bestellURL + (SHOP.bestellURL.includes('?') ? '&' : '?') + 't=' + Date.now() + live, { cache: 'no-store' });
       const d = await r.json();
       if (d && 'live' in d) showLive(d.live);
       if (d && d.sold) {
@@ -561,6 +561,6 @@
     if (h === 'warenkorb') openCart(false);
     else if (h && PRODUKTE.some((p) => p.id === h)) openItem(h);
   });
-  setInterval(syncSold, 30000);
+  setInterval(syncSold, 15000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncSold(); });
 })();
