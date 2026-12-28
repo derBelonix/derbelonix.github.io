@@ -40,6 +40,7 @@
       <div><strong id="cd-seconds">00</strong><span>SEKUNDEN</span></div>
     </div>
     <div class="lock-rule"><span></span><i>JEDES TEIL EIN UNIKAT</i><span></span></div>
+    <p class="lock-visitors" id="wait-visitors" hidden>Gerade sind <b id="wait-live-count">0</b> Personen auf der Seite.</p>
     <form id="early-form" class="early-form">
       <label for="early-key">ZUGANGSCODE</label>
       <div class="early-input-row"><input id="early-key" name="key" type="password" placeholder="Key eingeben" autocomplete="off" required maxlength="80"><button type="submit">SHOP ÖFFNEN <span>↗</span></button></div>
@@ -58,7 +59,6 @@
   <a class="logo" href="#" aria-label="Zur Startseite"><span class="hole" aria-hidden="true"></span><span id="logo">VINTAGE</span></a>
   <nav class="links">
     <a href="#shop">Shop</a>
-    <a href="#spiel">−20 % Spiel</a>
     <a href="#info">Infos</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
@@ -78,7 +78,6 @@
     <p class="slogan" id="hero-slogan"></p>
     <div class="hero-cta">
       <a class="btn" href="#shop">Zum Drop <span aria-hidden="true">↓</span></a>
-      <a class="btn line" href="#spiel" id="hero-game">20 % erspielen</a>
       <div class="seal" aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><path id="sealp" d="M60 60 m-45 0 a45 45 0 1 1 90 0 a45 45 0 1 1 -90 0"/></defs><text><textPath href="#sealp" textLength="282">ECHT · GEPRÜFT · GEMESSEN · EINZELSTÜCK ·</textPath></text></svg>
         <span class="seal-c">✓</span>
@@ -108,22 +107,6 @@
   </div>
   <div class="grid" id="grid"></div>
 </main>
-
-<section class="game" id="spiel">
-  <div class="game-in">
-    <div class="game-txt">
-      <p class="mono kicker">Rabatt-Spiel</p>
-      <h2>Schnapp dir das Etikett. Spar <span class="hl">20&nbsp;%</span>.</h2>
-      <p>Ein Holo-Preisetikett wirbelt durchs Bild, mal schnell, mal langsam. Tipp genau dann, wenn es auf der Linie ist. Triffst du, gilt der Rabatt für deine ganze Bestellung.</p>
-      <div class="tries" id="tries"></div>
-      <button class="btn" type="button" id="play-btn">Spiel starten</button>
-    </div>
-    <div class="stage" id="stage" tabindex="0" aria-label="Spielfeld. Tippen, Klicken oder Leertaste stoppt das Etikett.">
-      <canvas id="gcv"></canvas>
-      <div class="result" id="result"><div class="res-in" id="res-in"></div></div>
-    </div>
-  </div>
-</section>
 
 <section id="info" class="wrap"><div class="service">
   <div class="svc">
