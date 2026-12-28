@@ -193,7 +193,7 @@
   let sid = '';
   try { sid = sessionStorage.getItem('belo_sid') || ''; if (!sid) { sid = Math.random().toString(36).slice(2, 12); sessionStorage.setItem('belo_sid', sid); } } catch (e) { sid = Math.random().toString(36).slice(2, 12); }
   function showLive(n) {
-    const ok = typeof n === 'number' && n >= 1;
+    const ok = typeof n === 'number' && Number.isFinite(n) && n >= 0;
     $('#lv').hidden = !ok; $('#lv-sep').hidden = !ok;
     const waiting = $('#wait-visitors');
     if (waiting) waiting.hidden = !ok;
