@@ -70,7 +70,7 @@
   });
 
   // ---------- Grunddaten ----------
-  document.title = SHOP.name + ' – Vintage & Streetwear';
+  document.title = SHOP.name + ' – Independent Clothing Archive, Berlin';
   ['#logo', '#hero-name', '#foot-name'].forEach((s) => ($(s).textContent = SHOP.name));
   $('#hero-slogan').textContent = SHOP.slogan;
   $('#ship-text').textContent = SHOP.versand;
