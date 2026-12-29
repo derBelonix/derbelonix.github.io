@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="style-editorial.css?v=20261228-2">
 <link rel="stylesheet" href="style-luxe.css?v=20261229-1">
 <link rel="stylesheet" href="style-experience.css?v=20261229-3">
+<link rel="stylesheet" href="style-glass.css?v=20261229-4">
 </head>
 <body class="drop-locked">
 
@@ -156,11 +157,20 @@
 
 <main id="shop" class="wrap">
   <div class="shop-h">
-    <h2>Im Archiv</h2>
-    <span class="mono muted" id="count"></span>
+    <div class="shop-heading-copy">
+      <span class="shop-eyebrow">THE BELO SELECTION / 001</span>
+      <h2>Das Archiv<span class="shop-period">.</span></h2>
+      <p>Finde deinen nächsten Fund. Wähle eine Kategorie oder stöbere durch alles.</p>
+    </div>
+    <span class="mono muted shop-count" id="count"></span>
   </div>
-  <div class="filterbar" id="filterbar">
-    <div class="seg" id="cats" role="group" aria-label="Kategorie"></div>
+  <section class="category-panel" aria-label="Kategorien im Archiv">
+    <div class="category-panel-head">
+      <div><span class="category-eyebrow">DEIN WEG INS ARCHIV</span><h3>Nach Kategorie stöbern</h3></div>
+      <span class="category-hint">WÄHLE DEINEN STYLE <span aria-hidden="true">↘</span></span>
+    </div>
+    <div class="filterbar" id="filterbar">
+      <div class="category-scroll"><div class="seg" id="cats" role="group" aria-label="Kategorie"></div></div>
     <div class="fright">
       <label class="field"><span>Größe</span><select id="f-size"><option value="">Alle</option></select></label>
       <label class="field"><span>Sortierung</span>
@@ -171,7 +181,8 @@
         </select></label>
       <label class="switch"><input type="checkbox" id="f-avail"><span class="knob" aria-hidden="true"></span>Nur verfügbar</label>
     </div>
-  </div>
+    </div>
+  </section>
   <div class="grid" id="grid"></div>
 </main>
 
