@@ -8,7 +8,7 @@
 
 const SHOP = {
   name: 'BELO VINTAGE',
-  slogan: 'Handverlesene Vintage- & Streetwear-Pieces. Jedes Teil gibt es nur einmal.',
+  slogan: 'Einzelstücke mit Vergangenheit. Ausgewählt in Berlin.',
   marken: [],
   kategorien: ['Hosen', 'Jeans', 'Shorts', 'Longsleeves', 'Pullover', 'Hoodies', 'Sweatshirts', 'T-Shirts', 'Polos', 'Hemden', 'Jacken', 'Windbreaker', 'Mäntel', 'Westen', 'Gürtel', 'Schals', 'Mützen & Caps', 'Taschen', 'Schuhe', 'Accessoires', 'Sonstiges'],
   instagram: 'benebln16',
