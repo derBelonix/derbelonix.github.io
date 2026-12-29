@@ -1,0 +1,38 @@
+/* BELO VINTAGE · Motion direction / kinetic archive */
+:root{--motion-ease:cubic-bezier(.16,1,.3,1);--motion-ink:rgba(39,33,27,.12)}
+html{scroll-behavior:smooth}
+body{isolation:isolate}
+.bar{transition:background .45s var(--motion-ease),box-shadow .45s var(--motion-ease),padding .45s var(--motion-ease)}
+.bar.is-scrolled{background:rgba(244,241,233,.82)!important;box-shadow:0 12px 40px rgba(39,33,27,.08)!important}
+.hero{overflow:clip}
+.hero-txt{transform:translateZ(0)}
+.hero h1{will-change:transform;transition:letter-spacing .8s var(--motion-ease)}
+.hero h1:hover{letter-spacing:-.075em}
+.hero .kicker{display:flex;align-items:center;gap:12px}
+.hero .kicker:before{content:"";width:28px;height:1px;background:var(--tag);transform-origin:left;animation:be-line-in 1.1s var(--motion-ease) both}
+.hero-cta .btn{position:relative;overflow:hidden;isolation:isolate}
+.hero-cta .btn:before{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.32) 48%,transparent 68%);transform:translateX(-130%);transition:transform .85s var(--motion-ease)}
+.hero-cta .btn:hover:before{transform:translateX(130%)}
+.leine .peg{transition:filter .45s var(--motion-ease)}
+.leine .peg:hover{filter:drop-shadow(0 22px 18px rgba(39,33,27,.16));z-index:5}
+.archive-experience{position:relative}
+.archive-experience:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at var(--motion-x,78%) var(--motion-y,48%),rgba(193,140,119,.15),transparent 38%);opacity:.8}
+.index-note{transition:transform .55s var(--motion-ease),opacity .35s ease}
+.index-note.is-changing{opacity:0;transform:translateY(12px) rotateX(5deg)}
+.category-panel{transition:transform .6s var(--motion-ease),box-shadow .6s var(--motion-ease)}
+.category-panel:hover{box-shadow:0 22px 70px rgba(39,33,27,.1)}
+.grid .card{transition:transform .55s var(--motion-ease),opacity .55s ease}
+.grid .card:hover{transform:translateY(-7px)}
+.grid .media{overflow:hidden}
+.grid .media:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.24) 48%,transparent 72%);transform:translateX(-140%);transition:transform .9s var(--motion-ease)}
+.grid .card:hover .media:after{transform:translateX(140%)}
+.grid .media img{will-change:transform}
+.svc{transition:background .35s ease,transform .45s var(--motion-ease)!important}
+.svc:hover{background:rgba(255,255,255,.3)}
+.foot{position:relative;overflow:hidden}
+.foot:before{content:"BELO";position:absolute;right:-.025em;bottom:-.42em;font:500 clamp(130px,27vw,390px)/.8 var(--display);letter-spacing:-.08em;color:rgba(255,255,255,.035);pointer-events:none}
+.reveal-ready [data-reveal]{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .85s var(--motion-ease),transform .95s var(--motion-ease);transition-delay:var(--reveal-delay,0ms)}
+.reveal-ready [data-reveal].is-visible{opacity:1;transform:none}
+@keyframes be-line-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:700px){.grid .card:hover{transform:none}.archive-experience:after{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal-ready [data-reveal]{opacity:1;transform:none;transition:none}.hero h1,.grid .card,.grid .media:after{transition:none!important}.hero-cta .btn:before{display:none}}
