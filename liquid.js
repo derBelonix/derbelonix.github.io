@@ -111,16 +111,17 @@ c+=(h(gl_FragCoord.xy)-.5)*.014;gl_FragColor=vec4(c,1.);}`;
 
   /* ---------- Vorschau-Karte ---------- */
   const card = $('#lq-card'), stage = $('#lq-stage'), lens = $('#lq-lens'); if (!card) return;
-  const order = ['front', 'back', 'naht', 'patch'], thumb = $('#lq-thumb'), hint = $('#lq-hint');
+  const order = ['front', 'back', 'masse', 'naht', 'patch'], thumb = $('#lq-thumb'), hint = $('#lq-hint');
   const img = () => $('.lq-view.is-on', stage);
   function view(v) {
-    stage.dataset.view = v; stage.querySelectorAll('.lq-view').forEach((i) => i.classList.toggle('is-on', i.dataset.v === v));
+    stage.dataset.view = v; stage.classList.toggle('is-mass', v === 'masse'); stage.querySelectorAll('.lq-view').forEach((i) => i.classList.toggle('is-on', i.dataset.v === (v === 'masse' ? 'front' : v)));
     card.querySelectorAll('.lq-seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
     thumb.style.transform = `translateX(${order.indexOf(v) * 100}%)`; $('.lq-word').style.opacity = order.indexOf(v) > 1 ? 0 : 1; stage.classList.remove('is-lens');
   }
   $('.lq-seg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { view(b.dataset.v); auto = false; } });
   // Lupe: gleiche Aufnahme in groß, exakt an der Stelle unter dem Glas
   function look(e) {
+    if (stage.dataset.view === 'masse') return;
     const s = stage.getBoundingClientRect(), i = img(), sw = stage.offsetWidth, shh = stage.offsetHeight;
     const x = (e.clientX - s.left) / s.width * sw, y = (e.clientY - s.top) / s.height * shh; if (x < 0 || y < 0 || x > sw || y > shh) { stage.classList.remove('is-lens'); return; }
     const L = i.offsetLeft, Tt = i.offsetTop, W = i.offsetWidth, H = i.offsetHeight, nw = i.naturalWidth || 1, nh = i.naturalHeight || 1, cov = i.classList.contains('lq-zoom');
