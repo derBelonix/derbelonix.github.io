@@ -17,78 +17,76 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="BELO VINTAGE – Vintage &amp; Streetwear">
 <meta name="twitter:description" content="Handverlesene Vintage- &amp; Streetwear-Pieces. Jedes Teil gibt es nur einmal.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="preload" href="fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=20261013-9">
 <link rel="stylesheet" href="style-editorial.css?v=20261228-2">
 <link rel="stylesheet" href="style-luxe.css?v=20261229-1">
 <link rel="stylesheet" href="style-experience.css?v=20261229-3">
 <link rel="stylesheet" href="style-glass.css?v=20261229-4">
-<link rel="stylesheet" href="style-motion.css?v=20261229-1">\n</head>
+<link rel="stylesheet" href="style-motion.css?v=20261229-1">
+<link rel="stylesheet" href="style-liquid.css?v=20261230-1">
+</head>
 <body class="drop-locked">
 
-<section id="drop-lock" aria-labelledby="lock-title">
-  <div class="lock-top">
-    <a class="lock-mark" href="#" aria-label="BELO VINTAGE Startseite">BELO<span>®</span></a>
-    <span class="lock-status"><i></i> THE ARCHIVE IS PREPARING</span>
-    <span class="lock-edition">INDEPENDENT CLOTHING ARCHIVE · BERLIN</span>
-  </div>
+<div id="belo-intro" aria-hidden="true">
+  <div class="in-pic"></div>
+  <svg class="in-svg" viewBox="0 0 1200 420">
+    <defs><mask id="in-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="420"><g class="in-letters in-sew" fill="none" stroke="#fff" stroke-width="16"><text x="190" y="318" text-anchor="middle">B</text><text x="468" y="318" text-anchor="middle">E</text><text x="720" y="318" text-anchor="middle">L</text><text x="1000" y="318" text-anchor="middle">O</text></g></mask></defs>
+    <g mask="url(#in-mask)"><g class="in-letters in-stitch" fill="none"><text x="190" y="318" text-anchor="middle">B</text><text x="468" y="318" text-anchor="middle">E</text><text x="720" y="318" text-anchor="middle">L</text><text x="1000" y="318" text-anchor="middle">O</text></g></g>
+  </svg>
+  <div class="in-drop"></div>
+</div>
+<canvas id="belo-liquid" aria-hidden="true"></canvas>
 
-  <div class="lock-spread">
-    <div class="lock-main">
-      <p class="lock-kicker"><span>ISSUE Nº 001</span><span>SPRING / 2027</span></p>
-      <h1 id="lock-title">BELO<br><span>VINTAGE.</span></h1>
-      <p class="lock-copy">Gute Stücke müssen nicht neu sein. Nur neu entdeckt werden. Eine kuratierte Auswahl an Vintage und Streetwear. Jedes Teil ein Einzelstück.</p>
-      <div class="lock-launch">
-        <div class="lock-date">
-          <span>FIRST RELEASE</span>
-          <strong>01<span>.</span>04<span>.</span>27</strong>
-          <small>THURSDAY · BERLIN</small>
-        </div>
-        <div class="lock-clock" aria-label="Countdown bis zum ersten Drop">
-          <div><strong id="cd-days">000</strong><span>TAGE</span></div>
-          <b class="clock-colon">:</b>
-          <div><strong id="cd-hours">00</strong><span>STD</span></div>
-          <b class="clock-colon">:</b>
-          <div><strong id="cd-minutes">00</strong><span>MIN</span></div>
-          <b class="clock-colon">:</b>
-          <div><strong id="cd-seconds">00</strong><span>SEK</span></div>
-        </div>
+<section id="drop-lock" class="lq" aria-labelledby="lock-title">
+  <header class="lq-top">
+    <a class="lq-mark" href="#" aria-label="BELO VINTAGE Startseite">BELO<sup>®</sup></a>
+    <div class="lq-live lq-glass" id="wait-visitors" hidden>
+      <i aria-hidden="true"></i><span><b id="wait-live-count">0</b> <span id="wait-live-word">gerade hier</span></span>
+      <svg viewBox="0 0 64 20" aria-hidden="true"><path id="wait-spark" d="M0 10H64"/></svg>
+    </div>
+  </header>
+
+  <div class="lq-spread">
+    <div class="lq-main">
+      <h1 id="lock-title" aria-label="BELO VINTAGE"><span class="lq-w" aria-hidden="true"><span>B</span><span>E</span><span>L</span><span>O</span></span><span class="lq-w lq-w2" aria-hidden="true"><span>V</span><span>I</span><span>N</span><span>T</span><span>A</span><span>G</span><span>E</span></span></h1>
+      <p class="lq-copy">Vintage und Streetwear aus Berlin. Einzeln ausgesucht, jedes Teil gibt es genau einmal.</p>
+      <div class="lq-clock lq-glass" role="timer" aria-label="Countdown bis zum ersten Drop">
+        <div><strong id="cd-days">000</strong><span>Tage</span></div>
+        <div><strong id="cd-hours">00</strong><span>Std</span></div>
+        <div><strong id="cd-minutes">00</strong><span>Min</span></div>
+        <div><strong id="cd-seconds">00</strong><span>Sek</span></div>
       </div>
-      <form id="early-form" class="early-form">
-        <label for="early-key">HAST DU EINEN EARLY-ACCESS-CODE?</label>
-        <div class="early-input-row"><input id="early-key" name="key" type="password" placeholder="ACCESS CODE" autocomplete="off" required maxlength="80"><button type="submit">ENTER <span>↗</span></button></div>
-        <p id="early-status" role="status" aria-live="polite">Der erste Drop erscheint am 1. April 2027.</p>
+      <p class="lq-date">Erster Drop: 1. April 2027</p>
+      <form id="early-form" class="lq-form">
+        <label for="early-key">Du hast einen Early-Access-Code?</label>
+        <div class="lq-row lq-glass"><input id="early-key" name="key" type="password" placeholder="Code eingeben" autocomplete="off" required maxlength="80"><button type="submit">Rein da</button></div>
+        <p id="early-status" role="status" aria-live="polite"></p>
       </form>
     </div>
 
-    <aside class="lock-object" aria-label="BELO VINTAGE Archiv-Etikett">
-      <div class="object-topline"><span>BELO / OBJECT STUDY</span><span>001 — 001</span></div>
-      <button class="object-label" id="label-flip" type="button" aria-pressed="false" aria-label="Archiv-Etikett umdrehen">
-        <span class="label-face label-front">
-          <span class="label-eyelet"></span>
-          <span class="label-small">SELECTED CLOTHING</span>
-          <span class="label-monogram">BV<span>®</span></span>
-          <span class="label-rule"></span>
-          <span class="label-product">ONE PIECE.<br>ONE FIND.</span>
-          <span class="label-bottom"><span>BERLIN, DE</span><span>EST. 2026</span></span>
-          <span class="label-stamp">ARCHIVE<br>ISSUE 01</span>
-          <span class="label-barcode" aria-hidden="true"></span>
-        </span>
-        <span class="label-face label-back">
-          <span class="label-back-kicker">THE BELO STANDARD</span>
-          <span class="label-back-title">FOUND.<br>CHECKED.<br>READY.</span>
-          <span class="label-back-copy">Größe, Zustand und vorhandene Maße klar beschrieben. Einzelstücke statt Massenware.</span>
-          <span class="label-back-footer">TURN IT BACK ↻</span>
-        </span>
-      </button>
-      <div class="object-caption"><span>FIG. 01</span><span>THE PIECE COMES FIRST.</span></div>
-      <button class="object-turn" type="button" id="label-turn">TURN THE LABEL <span>↗</span></button>
+    <aside class="lq-side" aria-label="Vorschau auf den ersten Drop">
+      <div class="lq-card" id="lq-card">
+        <div class="lq-slab lq-glass"></div>
+        <div class="lq-word" aria-hidden="true">001</div>
+        <div class="lq-stage" id="lq-stage" data-view="front">
+          <img class="lq-view is-on" data-v="front" src="bilder/vorschau/jeans-front.webp" width="1003" height="1400" alt="Dunkelblaue True Luck Jeans von vorne, weiße Kontrastnähte" fetchpriority="high">
+          <img class="lq-view" data-v="back" src="bilder/vorschau/jeans-back.webp" width="1003" height="1400" alt="True Luck Jeans von hinten, weiße Kreuznähte auf den Taschen" loading="lazy">
+          <img class="lq-view lq-zoom" data-v="naht" src="bilder/vorschau/naht.webp" width="1000" height="1000" alt="Nahaufnahme der weißen Zierstickerei auf der Gesäßtasche" loading="lazy">
+          <img class="lq-view lq-zoom" data-v="patch" src="bilder/vorschau/patch.webp" width="700" height="700" alt="Nahaufnahme vom schwarzen True-Luck-Jeans-Patch" loading="lazy">
+          <div class="lq-lens" id="lq-lens" aria-hidden="true"></div>
+        </div>
+        <div class="lq-info">
+          <div><p class="lq-peek">Aus dem ersten Drop</p><h2>True Luck Jeans</h2></div>
+          <p class="lq-one">1 von 1</p>
+        </div>
+        <div class="lq-seg lq-glass" role="group" aria-label="Ansicht wählen"><i id="lq-thumb" aria-hidden="true"></i>
+          <button type="button" data-v="front" aria-pressed="true">Vorne</button><button type="button" data-v="back" aria-pressed="false">Hinten</button><button type="button" data-v="naht" aria-pressed="false">Naht</button><button type="button" data-v="patch" aria-pressed="false">Patch</button>
+        </div>
+      </div>
+      <p class="lq-hint" id="lq-hint">Fahr mit der Glaslupe über den Stoff</p>
     </aside>
   </div>
-
-  <div class="lock-bottom"><span>BELO VINTAGE®</span><span>CURATED IN BERLIN · WORN EVERYWHERE</span><span>01 / 04 / 2027</span></div>
 </section>
 
 <div class="drops">
@@ -313,7 +311,9 @@
 })();
 </script>
 <script src="produkte.js?v=20261013-8"></script>
-<script src="app.js?v=20261013-9"></script>
-<script src="experience.js?v=20261229-2"></script>\n<script src="motion.js?v=20261229-1" defer></script>
+<script src="app.js?v=20261230-1"></script>
+<script src="experience.js?v=20261229-2"></script>
+<script src="motion.js?v=20261229-1" defer></script>
+<script src="liquid.js?v=20261230-1" defer></script>
 </body>
 </html>

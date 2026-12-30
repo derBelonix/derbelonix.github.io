@@ -1,0 +1,31 @@
+BESUCHER-ANZEIGE EINSCHALTEN (einmalig, ca. 3 Minuten)
+======================================================
+Die Website ist fertig vorbereitet. Dein Bestellsystem (Google Apps Script) muss nur noch
+die Besucherzahl mitschicken. Bis dahin bleibt die Anzeige unsichtbar.
+
+1. Google-Tabelle "Shop Bestellungen" öffnen -> Erweiterungen -> Apps Script.
+2. Ganz unten in Code.gs diese Funktion einfügen:
+
+function liveZahl_(sid) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(2000)) return null;
+  try {
+    var cache = CacheService.getScriptCache(), jetzt = Date.now();
+    var alle = JSON.parse(cache.get('belo_live') || '{}');
+    if (/^[a-z0-9]{6,12}$/.test(sid || '')) alle[sid] = jetzt;
+    Object.keys(alle).forEach(function (k) { if (jetzt - alle[k] > 30000) delete alle[k]; });
+    cache.put('belo_live', JSON.stringify(alle), 120);
+    return Object.keys(alle).length;
+  } finally { lock.releaseLock(); }
+}
+
+3. In der Funktion doGet(e) die Stelle suchen, wo die Antwort mit  ok: true  und  sold  gebaut wird.
+   Dort nach  sold: ...  ergänzen:
+
+   , live: liveZahl_(e && e.parameter && e.parameter.live)
+
+4. Speichern -> Bereitstellen -> Bereitstellungen verwalten -> Stift -> Version "Neue Version" -> Bereitstellen.
+   (Nicht "Neue Bereitstellung", sonst ändert sich die Adresse.)
+
+Gezählt wird, wer die Seite in den letzten 30 Sekunden offen hatte. Jeder Browser-Tab bekommt
+dafür eine zufällige Nummer, keine persönlichen Daten.

@@ -561,6 +561,6 @@
     if (h === 'warenkorb') openCart(false);
     else if (h && PRODUKTE.some((p) => p.id === h)) openItem(h);
   });
-  setInterval(syncSold, 15000);
+  setInterval(syncSold, 10000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncSold(); });
 })();
